@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "JX2 CCP TestCan (Debug x64)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/bin/Debug/false/JX2_CCP_TestCan.exe",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "JX2: Build Debug x64",
+            "stopAtEntry": false
+        }
+    ]
+}
