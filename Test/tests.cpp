@@ -1,5 +1,5 @@
-#include "Diagnostic.h"
-#include "Lamp.h"
+#include "../Source/Diagnostic.h"
+#include "../Source/Lamp.h"
 #include <cassert>
 using namespace uds;
 int main() {

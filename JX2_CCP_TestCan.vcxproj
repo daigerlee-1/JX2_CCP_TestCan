@@ -35,11 +35,11 @@
     <Link><SubSystem>Windows</SubSystem></Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="App.cpp" />
-    <ClInclude Include="Diagnostic.h" />
-    <ClInclude Include="Lamp.h" />
-    <ClInclude Include="VectorCan.h" />
-    <ResourceCompile Include="app.rc" />
+    <ClCompile Include="Source\App.cpp" />
+    <ClInclude Include="Source\Diagnostic.h" />
+    <ClInclude Include="Source\Lamp.h" />
+    <ClInclude Include="Source\VectorCan.h" />
+    <ResourceCompile Include="Source\app.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

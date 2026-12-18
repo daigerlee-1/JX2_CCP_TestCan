@@ -1,5 +1,5 @@
 #define XL_SEARCH_TEST
-#include "App.cpp"
+#include "../Source/App.cpp"
 #include <cassert>
 #include <clocale>
 #include <fstream>

@@ -10,7 +10,7 @@ Vector CAN 장비로 JX2 CCP의 LED 전류와 밝기를 제어하는 Windows x64
 
 **시험 전 확인** — 전류 설정은 확인창 없이 즉시 전송됩니다. 실제 ECU에서의 전류와 점등 동작은 검증 전입니다. 시험 벤치에서 대상 ECU와 채널, 통신 속도, 허용 전류를 확인하세요.
 
-![Vector LED 포트 및 전류 제어](preview.png)
+![Vector LED 포트 및 전류 제어](Docs/preview.png)
 
 ## 빠른 시작
 
@@ -65,6 +65,21 @@ Windows x64 배포 ZIP을 받은 경우 압축을 풀고 `JX2_CCP_TestCan.exe`�
 | 채널 초기화 권한 없음 | 다른 프로그램이 같은 채널의 초기화 권한을 사용 중인지 확인합니다. |
 | TIMEOUT | 배선, 비트레이트와 응답 ID를 확인합니다. 쓰기 요청은 적용 여부를 확인한 뒤 다시 시도합니다. |
 
+## 프로젝트 구조
+
+루트의 `JX2_CCP_TestCan.sln`을 Visual Studio에서 엽니다. `JX2_CCP_TestCan.vcxproj`는 `Source/`의 프로그램을 빌드합니다. `Test/`의 두 실행 파일은 [테스트](#테스트)에서 별도로 빌드합니다.
+
+| 경로 | 용도 | Git 관리 |
+| --- | --- | --- |
+| [Source/](Source/) | GUI와 리소스, Vector 드라이버 연동, UDS 및 LED 데이터 처리 | 포함 |
+| [Test/](Test/) | 단위 테스트 `tests.cpp`, 화면과 통신 동작 검사 `Smoke.cpp` | 포함 |
+| [Docs/](Docs/) | README에서 사용하는 화면 이미지 | 포함 |
+| `bin/` | 프로그램 빌드 결과 | 제외 |
+| `obj/` | 중간 산출물, 테스트 실행 파일과 화면 캡처 | 제외 |
+| `Release/` | 외부 전달용 ZIP 보관 | 제외 |
+
+`bin/`과 `obj/`는 빌드 중 생성됩니다. 새로 복제한 저장소에서는 첫 배포 시 루트에 `Release/`를 만듭니다.
+
 ## 빌드
 
 Visual Studio 2022의 C++ 데스크톱 개발 도구, MSVC v143, Windows 10 이상 SDK가 필요합니다. 아래 명령은 프로젝트 루트에서 **x64 Native Tools Command Prompt for VS 2022**로 실행합니다.
@@ -89,7 +104,7 @@ msbuild JX2_CCP_TestCan.sln /p:Configuration=Release /p:Platform=x64 /p:UseOfMfc
 
 ### 배포
 
-배포용 ZIP에는 위 실행 파일과 한글 사용 안내서만 포함합니다. Vector 드라이버는 대상 PC에 별도로 설치합니다. 컴파일 산출물, 테스트 실행 파일, 배포 압축 파일은 Git 관리 대상에서 제외합니다. `tests.exe`는 개발용 단위 테스트입니다.
+배포용 ZIP에는 위 실행 파일과 한글 사용 안내서만 포함하고 `Release/`에 보관합니다. Vector 드라이버는 대상 PC에 별도로 설치합니다. `obj\tests.exe`는 개발용 단위 테스트입니다.
 
 ## Vector 장비 사용
 
@@ -114,8 +129,8 @@ msbuild JX2_CCP_TestCan.sln /p:Configuration=Release /p:Platform=x64 /p:UseOfMfc
 Win32 Release 빌드 후 아래 명령으로 프로토콜 및 화면 동작을 검사합니다. 드라이버의 채널 목록만 조회하고 실제 CAN 포트는 활성화하지 않습니다.
 
 ```bat
-cl /EHsc /std:c++17 /utf-8 /Foobj\tests.obj /Feobj\tests.exe tests.cpp && obj\tests.exe
-cl /EHsc /std:c++17 /utf-8 /DUNICODE /D_UNICODE /DNOMINMAX /Foobj\Smoke.obj /Feobj\Smoke.exe Smoke.cpp obj\Release\false\app.res user32.lib gdi32.lib /link /subsystem:console && obj\Smoke.exe
+cl /EHsc /std:c++17 /utf-8 /Foobj\tests.obj /Feobj\tests.exe Test\tests.cpp && obj\tests.exe
+cl /EHsc /std:c++17 /utf-8 /DUNICODE /D_UNICODE /DNOMINMAX /Foobj\Smoke.obj /Feobj\Smoke.exe Test\Smoke.cpp obj\Release\false\app.res user32.lib gdi32.lib /link /subsystem:console && obj\Smoke.exe
 ```
 
 `Smoke.cpp`는 테스트용 응답으로 전류 전송 허가와 거부, 기능 요청을 검사하고 포트 선택과 입력 범위를 확인합니다. 화면은 `obj\preview.bmp`에 저장됩니다.
